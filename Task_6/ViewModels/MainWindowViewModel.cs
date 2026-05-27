@@ -28,7 +28,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         new TaskItem(true, "Task_1", TaskPriority.Low, DateTimeOffset.Now),
         new TaskItem(false, "Task_2", TaskPriority.Normal, DateTimeOffset.Now),
-        new TaskItem(false, "Task_3", TaskPriority.High, DateTimeOffset.Now)
+        new TaskItem(false, "Task_3", TaskPriority.High, DateTimeOffset.Now.AddDays(-1))
     };
 
     [ObservableProperty] private string? _userName;

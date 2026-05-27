@@ -1,4 +1,5 @@
 <Window xmlns="https://github.com/avaloniaui"
+        xmlns:conv="using:Task_6.Converters"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Task_6.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -14,6 +15,22 @@
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainWindowViewModel/>
     </Design.DataContext>
+    
+    <Window.Resources>
+        <conv:TaskPriorityToTextConverter x:Key="TaskPriorityToTextConverter"/>
+    </Window.Resources>
+    
+    <Window.Styles>
+        <Style Selector="Border.done">
+            <Setter Property="Opacity" Value="0.55"/>
+        </Style>
+
+        <Style Selector="Border.overdue">
+            <Setter Property="Background" Value="Red"/>
+            <Setter Property="BorderBrush" Value="DarkRed"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Styles>
 
     <Border BorderBrush="Gray" BorderThickness="1" Margin="10">
         <Grid RowDefinitions="Auto, *, Auto, Auto, Auto">
@@ -31,18 +48,31 @@
                         <ItemsControl ItemsSource="{Binding TaskItems}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel Spacing="10" Orientation="Horizontal">
-                                        <CheckBox IsChecked="{Binding IsDone}"/>
-                                        <TextBox Text="{Binding Title}" VerticalAlignment="Center"/>
-                                        <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <TextBlock Text="Priority:" VerticalAlignment="Center"/>
-                                            <ComboBox ItemsSource="{Binding TaskPriorities}" SelectedItem="{Binding SelectedPriority}"/>
+                                    <Border Classes.done="{Binding IsDone}"
+                                        Classes.overdue="{Binding IsOverdue}"
+                                        Padding="8"
+                                        CornerRadius="6"
+                                        Margin="0,0,0,6">
+                                        <StackPanel Spacing="10" Orientation="Horizontal">
+                                            <CheckBox IsChecked="{Binding IsDone}"/>
+                                            <TextBox Text="{Binding Title}" VerticalAlignment="Center"/>
+                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                <TextBlock Text="Priority:" VerticalAlignment="Center"/>
+                                                <ComboBox ItemsSource="{Binding TaskPriorities}"
+                                                          SelectedItem="{Binding Priority}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding Converter={StaticResource TaskPriorityToTextConverter}}"/>
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                <TextBlock Text="Due date:" VerticalAlignment="Center"/>
+                                                <DatePicker SelectedDate="{Binding DueDate}"/>
+                                            </StackPanel>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Spacing="5">
-                                            <TextBlock Text="Due date:" VerticalAlignment="Center"/>
-                                            <DatePicker SelectedDate="{Binding DueDate}"/>
-                                        </StackPanel>
-                                    </StackPanel>
+                                    </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
